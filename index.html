@@ -13,6 +13,20 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:title" content="えびまラボ 全動画一覧">
 <meta property="og:description" content="全動画411本を、再生数順・公開順に並べて、題名やタグで探せます。">
+<script>
+// Google アナリティクス。公開したページでだけ動かし、手元で開いたときは数えない。広告用の機能は使わない
+if (location.hostname === "evima0.github.io") {
+  const id = "G-M9MDWCLK7W";
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { dataLayer.push(arguments); };
+  gtag("js", new Date());
+  gtag("config", id, { allow_google_signals: false, allow_ad_personalization_signals: false });
+  const s = document.createElement("script");
+  s.async = true;
+  s.src = "https://www.googletagmanager.com/gtag/js?id=" + id;
+  document.head.append(s);
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700;800&display=swap">
@@ -145,6 +159,8 @@ li:first-child { border-top: 0; }
 .age { min-width: 3.6em; text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
 .age small { display: block; font-size: 0.72rem; }
 .empty { padding: 24px; text-align: center; color: var(--muted); }
+footer p { margin: 14px 0 0; }
+footer a { color: inherit; }
 footer { color: var(--muted); font-size: 0.78rem; line-height: 1.6; }
 /* 2 列のときは同じ順位の行の高さをそろえる（見出し・集計・各行を共通の行に載せる subgrid） */
 @media (min-width: 1001px) {
@@ -200,6 +216,8 @@ footer { color: var(--muted); font-size: 0.78rem; line-height: 1.6; }
   <div class="cols" id="cols"></div>
   <footer>
     左の数字は、今の並べ方での順位です。並べ方や範囲を変えると、下のかっこに再生数の順位が出ます。ショートの棒は横幅いっぱいで 100 万回で、超えた分は次の段に続きます。右の「日」は公開からの日数です。公開日は日本時間です。タグと公開年は、選んだもののどれかに当てはまる動画だけを出します（選ばなければすべて）。横の数は「ショートの本数|通常動画の本数」です。
+    <p id="privacy"><b>プライバシーについて</b><br>
+    どの動画に興味を持っていただけているかを知るために、Google アナリティクスを使っています。Cookie を使って、訪問数や押されたリンクなどを記録します。名前やメールアドレスは集めていません。集めた情報の扱いは「<a href="https://policies.google.com/technologies/partner-sites?hl=ja" target="_blank" rel="noopener">Google のサービスを使用するサイトやアプリから収集した情報の Google による使用</a>」をご覧ください。記録されたくない場合は、<a href="https://tools.google.com/dlpage/gaoptout?hl=ja" target="_blank" rel="noopener">Google のオプトアウト アドオン</a>を使えます。</p>
   </footer>
 </div>
 
